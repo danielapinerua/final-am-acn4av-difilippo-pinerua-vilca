@@ -23,10 +23,10 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+import okhttp3.Call;
+
 import ar.edu.parcial_1_am_acn4av_difilippo_pinerua_vilca.R;
 import ar.edu.parcial_1_am_acn4av_difilippo_pinerua_vilca.network.PetsApiClient;
-import ar.edu.parcial_1_am_acn4av_difilippo_pinerua_vilca.tasks.FetchCatsTask;
-import ar.edu.parcial_1_am_acn4av_difilippo_pinerua_vilca.tasks.FetchDogsTask;
 import ar.edu.parcial_1_am_acn4av_difilippo_pinerua_vilca.tasks.ImageDownloadTask;
 import ar.edu.parcial_1_am_acn4av_difilippo_pinerua_vilca.util.CuratedImages;
 import ar.edu.parcial_1_am_acn4av_difilippo_pinerua_vilca.util.UiMetrics;
@@ -42,8 +42,8 @@ public class HomeActivity extends AppCompatActivity {
 
     private final PetsApiClient apiClient = new PetsApiClient();
 
-    private FetchDogsTask dogsTask;
-    private FetchCatsTask catsTask;
+    private Call dogsCall;
+    private Call catsCall;
 
     private ImageView heroImage;
     private ImageView editorialImage;
@@ -87,11 +87,11 @@ public class HomeActivity extends AppCompatActivity {
 
     @Override
     protected void onDestroy() {
-        if (dogsTask != null) {
-            dogsTask.cancel(true);
+        if (dogsCall != null) {
+            dogsCall.cancel();
         }
-        if (catsTask != null) {
-            catsTask.cancel(true);
+        if (catsCall != null) {
+            catsCall.cancel();
         }
         super.onDestroy();
     }
@@ -121,19 +121,53 @@ public class HomeActivity extends AppCompatActivity {
         dogs = null;
         cats = null;
 
-        dogsTask = new FetchDogsTask(this, apiClient);
-        dogsTask.execute(IMAGES_PER_SPECIES);
+        dogsCall = apiClient.fetchRandomDogs(IMAGES_PER_SPECIES,
+                new PetsApiClient.Callback<List<String>>() {
+                    @Override
+                    public void onSuccess(List<String> urls) {
+                        deliverDogs(urls);
+                    }
 
-        catsTask = new FetchCatsTask(this, apiClient);
-        catsTask.execute(IMAGES_PER_SPECIES);
+                    @Override
+                    public void onError(Exception e) {
+                        deliverDogs(Collections.emptyList());
+                    }
+                });
+
+        catsCall = apiClient.fetchRandomCats(IMAGES_PER_SPECIES,
+                new PetsApiClient.Callback<List<String>>() {
+                    @Override
+                    public void onSuccess(List<String> urls) {
+                        deliverCats(urls);
+                    }
+
+                    @Override
+                    public void onError(Exception e) {
+                        deliverCats(Collections.emptyList());
+                    }
+                });
     }
 
-    public void onDogsLoaded(List<String> urls) {
+    private void deliverDogs(List<String> urls) {
+        if (isFinishing() || isDestroyed()) {
+            return;
+        }
+        runOnUiThread(() -> onDogsLoaded(urls));
+    }
+
+    private void deliverCats(List<String> urls) {
+        if (isFinishing() || isDestroyed()) {
+            return;
+        }
+        runOnUiThread(() -> onCatsLoaded(urls));
+    }
+
+    private void onDogsLoaded(List<String> urls) {
         dogs = urls.isEmpty() ? CuratedImages.dogs() : urls;
         onPartLoaded();
     }
 
-    public void onCatsLoaded(List<String> urls) {
+    private void onCatsLoaded(List<String> urls) {
         cats = urls.isEmpty() ? CuratedImages.cats() : urls;
         onPartLoaded();
     }
