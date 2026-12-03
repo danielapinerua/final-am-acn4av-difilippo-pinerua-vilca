@@ -61,7 +61,7 @@ ar.edu.parcial_1_am_acn4av_difilippo_pinerua_vilca
 ├── constants/        # Enums y constantes globales de negocio (PetType)
 ├── DTO/              # Data Transfer Objects inmutables (PetDTO)
 ├── models/           # Entidades del dominio (Pet)
-├── network/          # Conectividad externa y código legado (PetJsonParser)
+├── network/          # Conectividad externa (APIs de imágenes del home)
 ├── repository/       # Persistencia pura en Firestore y consultas atómicas
 ├── service/          # Lógica de negocio, validaciones, sesión y caché
 ├── tasks/            # Tareas asíncronas en segundo plano (Worker Threads)
@@ -126,12 +126,11 @@ Para imágenes que provienen de URLs remotas:
 
 ---
 
-## 6. Evolución del Proyecto y Código Legado
+## 6. Evolución del Proyecto y Limpieza
 
-Al revisar la estructura del paquete `network/`, se encuentra la clase `PetJsonParser.java` marcada con el comentario `//SIN USO`.
+En la etapa inicial del trabajo práctico, el sistema fue planteado para consumir una API REST tradicional que devolvía un array JSON (`"pets"`). Al avanzar hacia una solución completa con autenticación por usuario, control de permisos de edición y necesidad de concurrencia en tiempo real para las adopciones, migramos la persistencia a **Firebase (Auth + Firestore)**.
 
-**Justificación técnica para el docente:**  
-En la etapa inicial del trabajo práctico, el sistema fue planteado para consumir una API REST tradicional que devolvía un array JSON (`"pets"`). Al avanzar hacia una solución completa con autenticación por usuario, control de permisos de edición y necesidad de concurrencia en tiempo real para las adopciones, decidimos migrar la persistencia a **Firebase (Auth + Firestore)**. Se preservó dicha clase en el repositorio como evidencia del proceso evolutivo del proyecto.
+Durante la limpieza final se eliminó el flujo legacy que ya no tenía uso: la clase `PetJsonParser`, el método `PetsApiClient.fetchPets()`, la constante `PETS_URL` y el archivo `docs/pets.json`. El paquete `network/` quedó acotado al consumo de las APIs de imágenes del home.
 
 ---
 

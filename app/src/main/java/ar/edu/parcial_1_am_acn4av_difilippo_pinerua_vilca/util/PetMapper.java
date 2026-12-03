@@ -47,7 +47,6 @@ public final class PetMapper {
                         : PetType.DOG.type,
                 safe(document.getString(FIELD_DESCRIPTION)),
                 Boolean.TRUE.equals(document.getBoolean(FIELD_ADOPTED)),
-                null,
                 document.getString(FIELD_IMAGE_URL),
                 document.getString(FIELD_CREATED_BY),
                 longOrZero(document.getLong(FIELD_IMAGE_VERSION))

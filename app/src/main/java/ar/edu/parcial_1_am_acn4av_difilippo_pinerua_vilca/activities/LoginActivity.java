@@ -10,7 +10,6 @@ import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.firestore.FirebaseFirestore;
 import android.widget.ImageView;
 
 import ar.edu.parcial_1_am_acn4av_difilippo_pinerua_vilca.tasks.ImageDownloadTask;
@@ -23,7 +22,6 @@ public class LoginActivity extends AppCompatActivity {
     private EditText editPassword;
     private Button btnLogin;
     private FirebaseAuth mAuth;
-    private FirebaseFirestore db;
     private TextView tvGoSignup;
 
     @Override
@@ -36,7 +34,6 @@ public class LoginActivity extends AppCompatActivity {
                 .execute("https://static.wixstatic.com/media/a816dd_de9501d7d0ad4a18bae00c57c2c127ca~mv2.jpeg/v1/fill/w_1920%2Ch_1076%2Cal_c/a816dd_de9501d7d0ad4a18bae00c57c2c127ca~mv2.jpeg");
 
         mAuth = FirebaseAuth.getInstance();
-        db = FirebaseFirestore.getInstance();
 
         editEmail = findViewById(R.id.edit_email);
         editPassword = findViewById(R.id.edit_password);

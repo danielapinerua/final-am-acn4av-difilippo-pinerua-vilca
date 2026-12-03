@@ -4,7 +4,6 @@ import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
-import android.net.Uri;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.widget.ImageView;
@@ -165,10 +164,6 @@ public class AdoptionsActivity extends AppCompatActivity {
             } else if (pet.getImageUrl() != null && !pet.getImageUrl().isEmpty()) {
                 image.setImageResource(R.drawable.pet_placeholder);
                 new ImageDownloadTask(image, thumbnailSize).execute(pet.getImageUrl());
-            } else if (pet.getImageUri() != null) {
-                image.setImageURI(Uri.parse(pet.getImageUri()));
-            } else if (pet.getImageResId() != 0) {
-                image.setImageResource(pet.getImageResId());
             } else {
                 image.setImageResource(R.drawable.pet_placeholder);
             }

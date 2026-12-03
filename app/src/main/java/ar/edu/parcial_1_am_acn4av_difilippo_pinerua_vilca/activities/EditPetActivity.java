@@ -1,6 +1,5 @@
 package ar.edu.parcial_1_am_acn4av_difilippo_pinerua_vilca.activities;
 
-import android.net.Uri;
 import android.os.Bundle;
 import android.widget.ArrayAdapter;
 import android.widget.Button;

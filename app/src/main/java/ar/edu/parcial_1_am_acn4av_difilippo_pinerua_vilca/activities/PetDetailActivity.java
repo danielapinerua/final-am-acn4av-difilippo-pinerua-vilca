@@ -2,7 +2,6 @@ package ar.edu.parcial_1_am_acn4av_difilippo_pinerua_vilca.activities;
 
 import android.content.Intent;
 import android.graphics.drawable.GradientDrawable;
-import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -135,10 +134,6 @@ public class PetDetailActivity extends AppCompatActivity {
         } else if (pet.getImageUrl() != null && !pet.getImageUrl().isEmpty()) {
             petImage.setImageResource(R.drawable.pet_placeholder);
             new ImageDownloadTask(petImage, UiMetrics.px(this, R.dimen.detail_image_height)).execute(pet.getImageUrl());
-        } else if (pet.getImageUri() != null) {
-            petImage.setImageURI(Uri.parse(pet.getImageUri()));
-        } else if (pet.getImageResId() != 0) {
-            petImage.setImageResource(pet.getImageResId());
         } else {
             petImage.setImageResource(R.drawable.pet_placeholder);
         }
@@ -192,7 +187,6 @@ public class PetDetailActivity extends AppCompatActivity {
             public void onSuccess(Void unused) {
                 pet.setAdopted(true);
                 Intent intent = new Intent(PetDetailActivity.this, ConfirmationActivity.class);
-                intent.putExtra("pet_id", pet.getId());
                 startActivity(intent);
                 finish();
             }
