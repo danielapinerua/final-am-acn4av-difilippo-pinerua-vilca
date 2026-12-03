@@ -16,6 +16,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
 import ar.edu.parcial_1_am_acn4av_difilippo_pinerua_vilca.R;
+import ar.edu.parcial_1_am_acn4av_difilippo_pinerua_vilca.util.UiMetrics;
 
 public abstract class PetFormActivity extends AppCompatActivity {
 
@@ -75,7 +76,7 @@ public abstract class PetFormActivity extends AppCompatActivity {
         imageView.setBackground(null);
         imageView.setImageTintList(null);
 
-        int size = dpToPx(140);
+        int size = UiMetrics.px(this, R.dimen.pet_photo_size);
         FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(size, size);
         imageView.setLayoutParams(params);
         imageView.setScaleType(ImageView.ScaleType.CENTER_CROP);
@@ -95,15 +96,11 @@ public abstract class PetFormActivity extends AppCompatActivity {
     protected void styleSpinner(Spinner spinner) {
         GradientDrawable spinnerBg = new GradientDrawable();
         spinnerBg.setColor(ContextCompat.getColor(this, R.color.white));
-        spinnerBg.setCornerRadius(dpToPx(14));
-        spinnerBg.setStroke(dpToPx(1), ContextCompat.getColor(this, R.color.outline_strong));
+        spinnerBg.setCornerRadius(UiMetrics.px(this, R.dimen.radius_sm));
+        spinnerBg.setStroke(UiMetrics.px(this, R.dimen.stroke_thin), ContextCompat.getColor(this, R.color.outline_strong));
         spinner.setBackground(spinnerBg);
     }
 
-    protected int dpToPx(int dp) {
-        float density = getResources().getDisplayMetrics().density;
-        return Math.round((float) dp * density);
-    }
 
     @Override
     public boolean dispatchTouchEvent(MotionEvent ev) {

@@ -1,15 +1,87 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <dimen name="margin_small">8dp</dimen>
-    <dimen name="margin_medium">16dp</dimen>
-    <dimen name="margin_large">24dp</dimen>
-    <dimen name="padding_small">8dp</dimen>
-    <dimen name="padding_medium">16dp</dimen>
-    <dimen name="text_size_title">24sp</dimen>
-    <dimen name="text_size_subtitle">18sp</dimen>
+
+    <!-- ===== Espaciado: márgenes, paddings y gaps ===== -->
+    <dimen name="spacing_2">2dp</dimen>
+    <dimen name="spacing_4">4dp</dimen>
+    <dimen name="spacing_6">6dp</dimen>
+    <dimen name="spacing_8">8dp</dimen>
+    <dimen name="spacing_10">10dp</dimen>
+    <dimen name="spacing_12">12dp</dimen>
+    <dimen name="spacing_14">14dp</dimen>
+    <dimen name="spacing_16">16dp</dimen>
+    <dimen name="spacing_18">18dp</dimen>
+    <dimen name="spacing_20">20dp</dimen>
+    <dimen name="spacing_24">24dp</dimen>
+    <dimen name="spacing_28">28dp</dimen>
+    <dimen name="spacing_32">32dp</dimen>
+    <dimen name="overlap_24">-24dp</dimen>
+
+    <!-- ===== Tipografía ===== -->
+    <dimen name="text_size_overline">9sp</dimen>
+    <dimen name="text_size_caption">10sp</dimen>
+    <dimen name="text_size_caption_lg">11sp</dimen>
+    <dimen name="text_size_label">12sp</dimen>
+    <dimen name="text_size_body_sm">13sp</dimen>
     <dimen name="text_size_body">14sp</dimen>
-    <dimen name="card_corner_radius">12dp</dimen>
-    <dimen name="card_elevation">4dp</dimen>
-    <dimen name="pet_image_size">100dp</dimen>
-    <dimen name="pet_image_detail_size">250dp</dimen>
+    <dimen name="text_size_body_lg">15sp</dimen>
+    <dimen name="text_size_subtitle_sm">16sp</dimen>
+    <dimen name="text_size_card_title">17sp</dimen>
+    <dimen name="text_size_title_sm">22sp</dimen>
+    <dimen name="text_size_title">24sp</dimen>
+    <dimen name="text_size_title_lg">26sp</dimen>
+    <dimen name="text_size_title_xl">27sp</dimen>
+    <dimen name="text_size_headline">28sp</dimen>
+    <dimen name="text_size_display">64sp</dimen>
+
+    <!-- ===== Radios ===== -->
+    <dimen name="radius_xs">12dp</dimen>
+    <dimen name="radius_sm">14dp</dimen>
+    <dimen name="radius_md">18dp</dimen>
+    <dimen name="radius_pill_sm">20dp</dimen>
+    <dimen name="radius_button_sm">21dp</dimen>
+    <dimen name="radius_button">24dp</dimen>
+    <dimen name="radius_lg">28dp</dimen>
+    <dimen name="radius_circle">30dp</dimen>
+    <dimen name="radius_thumbnail">38dp</dimen>
+
+    <!-- ===== Tamaños de componentes ===== -->
+    <dimen name="icon_size_small">22dp</dimen>
+    <dimen name="icon_size_default">24dp</dimen>
+    <dimen name="icon_size_large">48dp</dimen>
+    <dimen name="back_button_size">40dp</dimen>
+    <dimen name="button_height_sm">42dp</dimen>
+    <dimen name="button_height">48dp</dimen>
+    <dimen name="button_height_lg">56dp</dimen>
+    <dimen name="input_height">52dp</dimen>
+    <dimen name="home_category_image_size">60dp</dimen>
+    <dimen name="home_hero_height">440dp</dimen>
+    <dimen name="home_editorial_height">200dp</dimen>
+    <dimen name="login_image_width">220dp</dimen>
+    <dimen name="login_image_height">160dp</dimen>
+    <dimen name="app_logo_size">200dp</dimen>
+    <dimen name="detail_image_height">320dp</dimen>
+    <dimen name="confirmation_image_width">411dp</dimen>
+    <dimen name="confirmation_image_height">195dp</dimen>
+    <dimen name="pet_photo_size">140dp</dimen>
+    <dimen name="list_thumbnail_size">76dp</dimen>
+    <dimen name="divider_thickness">1dp</dimen>
+
+    <!-- ===== Trazos y elevación ===== -->
+    <dimen name="stroke_thin">1dp</dimen>
+    <dimen name="stroke_none">0dp</dimen>
+    <dimen name="elevation_card">1dp</dimen>
+    <dimen name="elevation_none">0dp</dimen>
+    <dimen name="elevation_nav">8dp</dimen>
+
+    <!-- ===== Interlineado ===== -->
+    <dimen name="line_spacing_2">2dp</dimen>
+    <dimen name="line_spacing_4">4dp</dimen>
+    <dimen name="line_spacing_5">5dp</dimen>
+
+    <!-- ===== Específicos ===== -->
+    <dimen name="home_horizontal_inset">40dp</dimen>
+    <dimen name="home_grid_gap">8dp</dimen>
+    <dimen name="fab_margin_bottom">80dp</dimen>
+
 </resources>

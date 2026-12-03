@@ -29,6 +29,7 @@ import ar.edu.parcial_1_am_acn4av_difilippo_pinerua_vilca.models.Pet;
 import ar.edu.parcial_1_am_acn4av_difilippo_pinerua_vilca.service.PetService;
 import ar.edu.parcial_1_am_acn4av_difilippo_pinerua_vilca.util.PetErrorMessages;
 import ar.edu.parcial_1_am_acn4av_difilippo_pinerua_vilca.util.PetImageLoader;
+import ar.edu.parcial_1_am_acn4av_difilippo_pinerua_vilca.util.UiMetrics;
 
 public class EditPetActivity extends PetFormActivity {
 
@@ -139,11 +140,11 @@ public class EditPetActivity extends PetFormActivity {
         if (pet.hasStoredImage()) {
             preparePhotoView();
             PetImageLoader.getInstance().load(
-                    pet.getId(), pet.getImageVersion(), dpToPx(140), imageView);
+                    pet.getId(), pet.getImageVersion(), UiMetrics.px(this, R.dimen.pet_photo_size), imageView);
         } else if (pet.getImageUrl() != null && !pet.getImageUrl().isEmpty()) {
             preparePhotoView();
             imageView.setImageResource(R.drawable.pet_placeholder);
-            new ImageDownloadTask(imageView, dpToPx(140)).execute(pet.getImageUrl());
+            new ImageDownloadTask(imageView, UiMetrics.px(this, R.dimen.pet_photo_size)).execute(pet.getImageUrl());
         }
     }
 

@@ -80,10 +80,23 @@
     <string name="home_benefit_1_sub">Con seguimiento</string>
     <string name="home_benefit_2">Mascotas vacunadas</string>
     <string name="home_benefit_2_sub">Controladas</string>
-    <string name="home_benefit_3">100% gratis</string>
+    <string name="home_benefit_3" formatted="false">100% gratis</string>
     <string name="home_benefit_3_sub">Sin costo</string>
     <string name="home_grid_title">Conocé a nuestros amigos</string>
     <string name="home_image_desc">Foto de una mascota</string>
     <string name="back_to_home">Volver al inicio</string>
     <string name="login_image_description">Perro y gato juntos</string>
+
+    <!-- Formulario de mascota -->
+    <string name="pet_photo_content_description">Foto de la mascota</string>
+    <string name="btn_choose_photo">Elegir foto</string>
+    <string name="hint_pet_name">Nombre</string>
+    <string name="hint_pet_breed">Raza</string>
+    <string name="hint_pet_age">Edad (ej. 2 meses)</string>
+    <string name="label_pet_type">Tipo de mascota</string>
+    <string name="hint_pet_description">Descripción</string>
+
+    <!-- Detalle de mascota -->
+    <string name="symbol_bullet">•</string>
+    <string name="pet_detail_about">Sobre mí</string>
 </resources>

@@ -29,6 +29,7 @@ import ar.edu.parcial_1_am_acn4av_difilippo_pinerua_vilca.tasks.FetchCatsTask;
 import ar.edu.parcial_1_am_acn4av_difilippo_pinerua_vilca.tasks.FetchDogsTask;
 import ar.edu.parcial_1_am_acn4av_difilippo_pinerua_vilca.tasks.ImageDownloadTask;
 import ar.edu.parcial_1_am_acn4av_difilippo_pinerua_vilca.util.CuratedImages;
+import ar.edu.parcial_1_am_acn4av_difilippo_pinerua_vilca.util.UiMetrics;
 
 /**
  * Public home. Only reachable when there is no active session: it shows the
@@ -169,10 +170,10 @@ public class HomeActivity extends AppCompatActivity {
         int screenWidth = getResources().getDisplayMetrics().widthPixels;
 
         loadImage(heroImage, hero.url, screenWidth);
-        loadImage(editorialImage, editorial.url, screenWidth - dpToPx(40));
-        loadImage(dogsImage, stripDog.url, dpToPx(60));
-        loadImage(catsImage, stripCat.url, dpToPx(60));
-        loadImage(adoptedImage, stripThird.url, dpToPx(60));
+        loadImage(editorialImage, editorial.url, screenWidth - UiMetrics.px(this, R.dimen.home_horizontal_inset));
+        loadImage(dogsImage, stripDog.url, UiMetrics.px(this, R.dimen.home_category_image_size));
+        loadImage(catsImage, stripCat.url, UiMetrics.px(this, R.dimen.home_category_image_size));
+        loadImage(adoptedImage, stripThird.url, UiMetrics.px(this, R.dimen.home_category_image_size));
 
         renderGrid(pool);
 
@@ -212,8 +213,8 @@ public class HomeActivity extends AppCompatActivity {
     private void renderGrid(List<Photo> photos) {
         grid.removeAllViews();
 
-        int available = getResources().getDisplayMetrics().widthPixels - dpToPx(40);
-        int gap = dpToPx(8);
+        int available = getResources().getDisplayMetrics().widthPixels - UiMetrics.px(this, R.dimen.home_horizontal_inset);
+        int gap = UiMetrics.px(this, R.dimen.home_grid_gap);
         int cell = (available - 3 * gap) / 3;
 
         int count = Math.min(GRID_SIZE, photos.size());
@@ -226,8 +227,8 @@ public class HomeActivity extends AppCompatActivity {
             params.height = cell;
             params.setMargins(gap / 2, gap / 2, gap / 2, gap / 2);
             card.setLayoutParams(params);
-            card.setRadius(dpToPx(14));
-            card.setCardElevation(0);
+            card.setRadius(UiMetrics.px(this, R.dimen.radius_sm));
+            card.setCardElevation(UiMetrics.px(this, R.dimen.elevation_none));
             card.setCardBackgroundColor(ContextCompat.getColor(this, R.color.surface_variant));
             card.setClickable(true);
             card.setFocusable(true);
@@ -264,10 +265,6 @@ public class HomeActivity extends AppCompatActivity {
         return null;
     }
 
-    private int dpToPx(int dp) {
-        float density = getResources().getDisplayMetrics().density;
-        return Math.round((float) dp * density);
-    }
 
     private static final class Photo {
         final String url;

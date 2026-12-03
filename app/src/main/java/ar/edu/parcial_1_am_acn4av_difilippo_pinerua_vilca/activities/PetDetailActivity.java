@@ -28,6 +28,7 @@ import ar.edu.parcial_1_am_acn4av_difilippo_pinerua_vilca.models.Pet;
 import ar.edu.parcial_1_am_acn4av_difilippo_pinerua_vilca.service.PetService;
 import ar.edu.parcial_1_am_acn4av_difilippo_pinerua_vilca.util.PetErrorMessages;
 import ar.edu.parcial_1_am_acn4av_difilippo_pinerua_vilca.util.PetImageLoader;
+import ar.edu.parcial_1_am_acn4av_difilippo_pinerua_vilca.util.UiMetrics;
 
 public class PetDetailActivity extends AppCompatActivity {
 
@@ -78,9 +79,10 @@ public class PetDetailActivity extends AppCompatActivity {
 
         GradientDrawable cardBg = new GradientDrawable();
         cardBg.setColor(ContextCompat.getColor(this, R.color.background));
+        int sheetRadius = UiMetrics.px(this, R.dimen.radius_lg);
         cardBg.setCornerRadii(new float[]{
-                dpToPx(28), dpToPx(28),
-                dpToPx(28), dpToPx(28),
+                sheetRadius, sheetRadius,
+                sheetRadius, sheetRadius,
                 0, 0,
                 0, 0
         });
@@ -129,10 +131,10 @@ public class PetDetailActivity extends AppCompatActivity {
 
         if (pet.hasStoredImage()) {
             PetImageLoader.getInstance().load(
-                    pet.getId(), pet.getImageVersion(), dpToPx(320), petImage);
+                    pet.getId(), pet.getImageVersion(), UiMetrics.px(this, R.dimen.detail_image_height), petImage);
         } else if (pet.getImageUrl() != null && !pet.getImageUrl().isEmpty()) {
             petImage.setImageResource(R.drawable.pet_placeholder);
-            new ImageDownloadTask(petImage, dpToPx(320)).execute(pet.getImageUrl());
+            new ImageDownloadTask(petImage, UiMetrics.px(this, R.dimen.detail_image_height)).execute(pet.getImageUrl());
         } else if (pet.getImageUri() != null) {
             petImage.setImageURI(Uri.parse(pet.getImageUri()));
         } else if (pet.getImageResId() != 0) {
@@ -142,7 +144,7 @@ public class PetDetailActivity extends AppCompatActivity {
         }
 
         GradientDrawable statusBg = new GradientDrawable();
-        statusBg.setCornerRadius(dpToPx(20));
+        statusBg.setCornerRadius(UiMetrics.px(this, R.dimen.radius_pill_sm));
 
         if (pet.isAdopted()) {
             petStatus.setText(R.string.status_adopted);
@@ -205,8 +207,4 @@ public class PetDetailActivity extends AppCompatActivity {
         });
     }
 
-    private int dpToPx(int dp) {
-        float density = getResources().getDisplayMetrics().density;
-        return Math.round((float) dp * density);
-    }
 }

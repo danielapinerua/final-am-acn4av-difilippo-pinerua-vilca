@@ -19,8 +19,8 @@
 
         <ImageView
             android:id="@+id/confirmation_image"
-            android:layout_width="411dp"
-            android:layout_height="195dp"
+            android:layout_width="@dimen/confirmation_image_width"
+            android:layout_height="@dimen/confirmation_image_height"
             android:contentDescription="@string/confirmation_image_description"
             android:src="@drawable/confirmation" />
 
@@ -28,7 +28,7 @@
             android:id="@+id/confirmation_title"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/margin_medium"
+            android:layout_marginTop="@dimen/spacing_16"
             android:text="@string/confirmation_title"
             android:textColor="@color/text_primary"
             android:textSize="@dimen/text_size_title"
@@ -38,7 +38,7 @@
             android:id="@+id/confirmation_message"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/margin_small"
+            android:layout_marginTop="@dimen/spacing_8"
             android:gravity="center"
             android:text="@string/confirmation_message"
             android:textSize="@dimen/text_size_body"
@@ -48,7 +48,7 @@
             android:id="@+id/btn_back_to_pets"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/margin_large"
+            android:layout_marginTop="@dimen/spacing_24"
             android:text="@string/btn_back_to_pets" />
 
     </LinearLayout>

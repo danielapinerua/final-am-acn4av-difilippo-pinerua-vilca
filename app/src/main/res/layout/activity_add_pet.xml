@@ -13,8 +13,8 @@
         android:id="@+id/btn_back"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="16dp"
+        android:layout_marginStart="@dimen/spacing_16"
+        android:layout_marginTop="@dimen/spacing_16"
         android:background="@android:color/transparent"
         android:textColor="@color/accent"
         android:text="@string/btn_back"
@@ -25,10 +25,10 @@
         android:id="@+id/tv_title_add"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="20dp"
-        android:layout_marginTop="12dp"
+        android:layout_marginStart="@dimen/spacing_20"
+        android:layout_marginTop="@dimen/spacing_12"
         android:text="@string/title_new_pet"
-        android:textSize="24sp"
+        android:textSize="@dimen/text_size_title"
         android:fontFamily="sans-serif-medium"
         android:textColor="@color/text_primary"
         app:layout_constraintTop_toBottomOf="@id/btn_back"
@@ -47,25 +47,25 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingHorizontal="24dp"
-            android:paddingTop="20dp"
-            android:paddingBottom="32dp">
+            android:paddingHorizontal="@dimen/spacing_24"
+            android:paddingTop="@dimen/spacing_20"
+            android:paddingBottom="@dimen/spacing_32">
 
             <FrameLayout
                 android:id="@+id/photo_frame"
-                android:layout_width="140dp"
-                android:layout_height="140dp"
+                android:layout_width="@dimen/pet_photo_size"
+                android:layout_height="@dimen/pet_photo_size"
                 android:layout_gravity="center"
-                android:layout_marginBottom="12dp">
+                android:layout_marginBottom="@dimen/spacing_12">
 
                 <ImageView
                     android:id="@+id/iv_pet_photo"
-                    android:layout_width="48dp"
-                    android:layout_height="48dp"
+                    android:layout_width="@dimen/icon_size_large"
+                    android:layout_height="@dimen/icon_size_large"
                     android:layout_gravity="center"
                     android:src="@android:drawable/ic_menu_camera"
                     app:tint="@color/accent"
-                    android:contentDescription="Foto de la mascota" />
+                    android:contentDescription="@string/pet_photo_content_description" />
             </FrameLayout>
 
             <com.google.android.material.button.MaterialButton
@@ -74,22 +74,22 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:layout_marginBottom="32dp"
+                android:layout_marginBottom="@dimen/spacing_32"
                 android:textColor="@color/accent"
-                android:text="Elegir foto" />
+                android:text="@string/btn_choose_photo" />
 
             <com.google.android.material.textfield.TextInputLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
+                android:layout_marginBottom="@dimen/spacing_16"
                 style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
-                app:boxCornerRadiusTopStart="14dp"
-                app:boxCornerRadiusTopEnd="14dp"
-                app:boxCornerRadiusBottomStart="14dp"
-                app:boxCornerRadiusBottomEnd="14dp"
+                app:boxCornerRadiusTopStart="@dimen/radius_sm"
+                app:boxCornerRadiusTopEnd="@dimen/radius_sm"
+                app:boxCornerRadiusBottomStart="@dimen/radius_sm"
+                app:boxCornerRadiusBottomEnd="@dimen/radius_sm"
                 app:boxStrokeColor="@color/accent"
                 app:hintTextColor="@color/accent"
-                android:hint="Nombre">
+                android:hint="@string/hint_pet_name">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/et_name"
@@ -100,15 +100,15 @@
             <com.google.android.material.textfield.TextInputLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
+                android:layout_marginBottom="@dimen/spacing_16"
                 style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
-                app:boxCornerRadiusTopStart="14dp"
-                app:boxCornerRadiusTopEnd="14dp"
-                app:boxCornerRadiusBottomStart="14dp"
-                app:boxCornerRadiusBottomEnd="14dp"
+                app:boxCornerRadiusTopStart="@dimen/radius_sm"
+                app:boxCornerRadiusTopEnd="@dimen/radius_sm"
+                app:boxCornerRadiusBottomStart="@dimen/radius_sm"
+                app:boxCornerRadiusBottomEnd="@dimen/radius_sm"
                 app:boxStrokeColor="@color/accent"
                 app:hintTextColor="@color/accent"
-                android:hint="Raza">
+                android:hint="@string/hint_pet_breed">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/et_breed"
@@ -119,15 +119,15 @@
             <com.google.android.material.textfield.TextInputLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
+                android:layout_marginBottom="@dimen/spacing_16"
                 style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
-                app:boxCornerRadiusTopStart="14dp"
-                app:boxCornerRadiusTopEnd="14dp"
-                app:boxCornerRadiusBottomStart="14dp"
-                app:boxCornerRadiusBottomEnd="14dp"
+                app:boxCornerRadiusTopStart="@dimen/radius_sm"
+                app:boxCornerRadiusTopEnd="@dimen/radius_sm"
+                app:boxCornerRadiusBottomStart="@dimen/radius_sm"
+                app:boxCornerRadiusBottomEnd="@dimen/radius_sm"
                 app:boxStrokeColor="@color/accent"
                 app:hintTextColor="@color/accent"
-                android:hint="Edad (ej. 2 meses)">
+                android:hint="@string/hint_pet_age">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/et_age"
@@ -138,31 +138,31 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Tipo de mascota"
-                android:textSize="13sp"
+                android:text="@string/label_pet_type"
+                android:textSize="@dimen/text_size_body_sm"
                 android:textColor="@color/text_secondary"
-                android:layout_marginBottom="8dp"
-                android:layout_marginStart="4dp" />
+                android:layout_marginBottom="@dimen/spacing_8"
+                android:layout_marginStart="@dimen/spacing_4" />
 
             <Spinner
                 android:id="@+id/spinner_type"
                 android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:layout_marginBottom="20dp"
-                android:paddingHorizontal="16dp" />
+                android:layout_height="@dimen/input_height"
+                android:layout_marginBottom="@dimen/spacing_20"
+                android:paddingHorizontal="@dimen/spacing_16" />
 
             <com.google.android.material.textfield.TextInputLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="28dp"
+                android:layout_marginBottom="@dimen/spacing_28"
                 style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
-                app:boxCornerRadiusTopStart="14dp"
-                app:boxCornerRadiusTopEnd="14dp"
-                app:boxCornerRadiusBottomStart="14dp"
-                app:boxCornerRadiusBottomEnd="14dp"
+                app:boxCornerRadiusTopStart="@dimen/radius_sm"
+                app:boxCornerRadiusTopEnd="@dimen/radius_sm"
+                app:boxCornerRadiusBottomStart="@dimen/radius_sm"
+                app:boxCornerRadiusBottomEnd="@dimen/radius_sm"
                 app:boxStrokeColor="@color/accent"
                 app:hintTextColor="@color/accent"
-                android:hint="Descripción">
+                android:hint="@string/hint_pet_description">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/et_description"
@@ -176,11 +176,11 @@
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_save_pet"
                 android:layout_width="match_parent"
-                android:layout_height="56dp"
-                app:cornerRadius="28dp"
+                android:layout_height="@dimen/button_height_lg"
+                app:cornerRadius="@dimen/radius_lg"
                 android:backgroundTint="@color/accent"
                 android:text="@string/btn_save_pet"
-                android:textSize="15sp" />
+                android:textSize="@dimen/text_size_body_lg" />
 
         </LinearLayout>
     </ScrollView>

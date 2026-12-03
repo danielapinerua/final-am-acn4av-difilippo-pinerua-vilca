@@ -18,10 +18,10 @@
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:gravity="center_vertical"
-            android:paddingStart="16dp"
-            android:paddingEnd="16dp"
-            android:paddingTop="16dp"
-            android:paddingBottom="16dp">
+            android:paddingStart="@dimen/spacing_16"
+            android:paddingEnd="@dimen/spacing_16"
+            android:paddingTop="@dimen/spacing_16"
+            android:paddingBottom="@dimen/spacing_16">
 
             <LinearLayout
                 android:layout_width="0dp"
@@ -34,7 +34,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/title_adopt"
-                    android:textSize="24sp"
+                    android:textSize="@dimen/text_size_title"
                     android:fontFamily="sans-serif-medium"
                     android:textColor="@color/text_primary" />
 
@@ -42,7 +42,7 @@
                     android:id="@+id/tv_user_email"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:textSize="12sp"
+                    android:textSize="@dimen/text_size_label"
                     android:textColor="@color/text_secondary" />
 
             </LinearLayout>
@@ -52,8 +52,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/btn_logout"
-                android:textSize="12sp"
-                app:cornerRadius="20dp" />
+                android:textSize="@dimen/text_size_label"
+                app:cornerRadius="@dimen/radius_pill_sm" />
 
         </LinearLayout>
 
@@ -62,42 +62,42 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="center"
-        android:paddingHorizontal="16dp"
-        android:paddingBottom="16dp">
+        android:paddingHorizontal="@dimen/spacing_16"
+        android:paddingBottom="@dimen/spacing_16">
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_filter_all"
             android:layout_width="0dp"
-            android:layout_height="42dp"
+            android:layout_height="@dimen/button_height_sm"
             android:layout_weight="1"
-            android:layout_marginEnd="8dp"
-            android:textSize="13sp"
+            android:layout_marginEnd="@dimen/spacing_8"
+            android:textSize="@dimen/text_size_body_sm"
             android:insetTop="0dp"
             android:insetBottom="0dp"
-            app:cornerRadius="21dp"
+            app:cornerRadius="@dimen/radius_button_sm"
             android:text="@string/filter_all" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_filter_dogs"
             android:layout_width="0dp"
-            android:layout_height="42dp"
+            android:layout_height="@dimen/button_height_sm"
             android:layout_weight="1"
-            android:layout_marginEnd="8dp"
-            android:textSize="13sp"
+            android:layout_marginEnd="@dimen/spacing_8"
+            android:textSize="@dimen/text_size_body_sm"
             android:insetTop="0dp"
             android:insetBottom="0dp"
-            app:cornerRadius="21dp"
+            app:cornerRadius="@dimen/radius_button_sm"
             android:text="@string/filter_dogs" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_filter_cats"
             android:layout_width="0dp"
-            android:layout_height="42dp"
+            android:layout_height="@dimen/button_height_sm"
             android:layout_weight="1"
-            android:textSize="13sp"
+            android:textSize="@dimen/text_size_body_sm"
             android:insetTop="0dp"
             android:insetBottom="0dp"
-            app:cornerRadius="21dp"
+            app:cornerRadius="@dimen/radius_button_sm"
             android:text="@string/filter_cats" />
     </LinearLayout>
 
@@ -118,7 +118,7 @@
         android:layout_weight="1"
         android:gravity="center"
         android:orientation="vertical"
-        android:padding="24dp"
+        android:padding="@dimen/spacing_24"
         android:visibility="gone">
 
         <TextView
@@ -132,8 +132,8 @@
         <com.google.android.material.button.MaterialButton
             android:id="@+id/retry_button"
             android:layout_width="wrap_content"
-            android:layout_height="48dp"
-            android:layout_marginTop="16dp"
+            android:layout_height="@dimen/button_height"
+            android:layout_marginTop="@dimen/spacing_16"
             android:text="@string/retry" />
     </LinearLayout>
 
@@ -154,14 +154,14 @@
         android:layout_height="0dp"
         android:layout_weight="1"
         android:clipToPadding="false"
-        android:paddingHorizontal="16dp">
+        android:paddingHorizontal="@dimen/spacing_16">
 
         <LinearLayout
             android:id="@+id/layout_pet_container"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingBottom="16dp" />
+            android:paddingBottom="@dimen/spacing_16" />
     </ScrollView>
 
     <include layout="@layout/layout_bottom_nav" />
@@ -173,8 +173,8 @@
         android:layout_height="wrap_content"
         android:layout_alignParentEnd="true"
         android:layout_alignParentBottom="true"
-        android:layout_marginEnd="24dp"
-        android:layout_marginBottom="80dp"
+        android:layout_marginEnd="@dimen/spacing_24"
+        android:layout_marginBottom="@dimen/fab_margin_bottom"
         android:src="@android:drawable/ic_input_add"
         app:backgroundTint="@color/accent"
         app:tint="@android:color/white"

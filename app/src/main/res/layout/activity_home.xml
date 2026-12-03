@@ -36,11 +36,11 @@
                     android:background="@color/accent"
                     android:gravity="center"
                     android:letterSpacing="0.12"
-                    android:paddingVertical="8dp"
-                    android:paddingHorizontal="16dp"
+                    android:paddingVertical="@dimen/spacing_8"
+                    android:paddingHorizontal="@dimen/spacing_16"
                     android:text="@string/home_announcement"
                     android:textColor="@color/white"
-                    android:textSize="10sp"
+                    android:textSize="@dimen/text_size_caption"
                     android:textStyle="bold" />
 
                 <LinearLayout
@@ -48,9 +48,9 @@
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:paddingHorizontal="20dp"
-                    android:paddingTop="14dp"
-                    android:paddingBottom="8dp">
+                    android:paddingHorizontal="@dimen/spacing_20"
+                    android:paddingTop="@dimen/spacing_14"
+                    android:paddingBottom="@dimen/spacing_8">
 
                     <TextView
                         android:layout_width="0dp"
@@ -59,7 +59,7 @@
                         android:fontFamily="sans-serif-medium"
                         android:text="@string/app_name"
                         android:textColor="@color/text_primary"
-                        android:textSize="22sp" />
+                        android:textSize="@dimen/text_size_title_sm" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btn_home_login_top"
@@ -69,12 +69,12 @@
                         android:minWidth="0dp"
                         android:text="@string/home_login"
                         android:textColor="@color/accent"
-                        android:textSize="12sp" />
+                        android:textSize="@dimen/text_size_label" />
                 </LinearLayout>
 
                 <FrameLayout
                     android:layout_width="match_parent"
-                    android:layout_height="440dp">
+                    android:layout_height="@dimen/home_hero_height">
 
                     <ImageView
                         android:id="@+id/home_hero_image"
@@ -95,20 +95,20 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_gravity="top|center_horizontal"
-                        android:layout_marginTop="18dp"
+                        android:layout_marginTop="@dimen/spacing_18"
                         android:fontFamily="sans-serif-black"
                         android:letterSpacing="-0.03"
                         android:maxLines="1"
                         android:text="@string/home_word"
                         android:textColor="@color/overlay_white_35"
-                        android:textSize="64sp" />
+                        android:textSize="@dimen/text_size_display" />
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_gravity="bottom"
                         android:orientation="vertical"
-                        android:padding="20dp">
+                        android:padding="@dimen/spacing_20">
 
                         <TextView
                             android:layout_width="wrap_content"
@@ -116,52 +116,52 @@
                             android:letterSpacing="0.2"
                             android:text="@string/home_kicker"
                             android:textColor="@color/white"
-                            android:textSize="11sp"
+                            android:textSize="@dimen/text_size_caption_lg"
                             android:textStyle="bold" />
 
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="6dp"
+                            android:layout_marginTop="@dimen/spacing_6"
                             android:fontFamily="sans-serif-black"
                             android:text="@string/home_title"
                             android:textColor="@color/white"
-                            android:textSize="27sp" />
+                            android:textSize="@dimen/text_size_title_xl" />
 
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="18dp"
+                            android:layout_marginTop="@dimen/spacing_18"
                             android:orientation="horizontal">
 
                             <com.google.android.material.button.MaterialButton
                                 android:id="@+id/btn_home_login"
                                 android:layout_width="0dp"
-                                android:layout_height="48dp"
-                                android:layout_marginEnd="10dp"
+                                android:layout_height="@dimen/button_height"
+                                android:layout_marginEnd="@dimen/spacing_10"
                                 android:layout_weight="1"
                                 android:insetTop="0dp"
                                 android:insetBottom="0dp"
                                 android:text="@string/home_login"
                                 android:textColor="@color/white"
-                                android:textSize="12sp"
+                                android:textSize="@dimen/text_size_label"
                                 app:backgroundTint="@android:color/transparent"
-                                app:cornerRadius="24dp"
+                                app:cornerRadius="@dimen/radius_button"
                                 app:strokeColor="@color/white"
-                                app:strokeWidth="1dp" />
+                                app:strokeWidth="@dimen/stroke_thin" />
 
                             <com.google.android.material.button.MaterialButton
                                 android:id="@+id/btn_home_signup"
                                 android:layout_width="0dp"
-                                android:layout_height="48dp"
+                                android:layout_height="@dimen/button_height"
                                 android:layout_weight="1"
                                 android:insetTop="0dp"
                                 android:insetBottom="0dp"
                                 android:text="@string/home_signup"
                                 android:textColor="@color/accent"
-                                android:textSize="12sp"
+                                android:textSize="@dimen/text_size_label"
                                 app:backgroundTint="@color/white"
-                                app:cornerRadius="24dp" />
+                                app:cornerRadius="@dimen/radius_button" />
                         </LinearLayout>
                     </LinearLayout>
                 </FrameLayout>
@@ -171,8 +171,8 @@
                     android:layout_height="wrap_content"
                     android:background="@color/accent"
                     android:orientation="vertical"
-                    android:paddingHorizontal="16dp"
-                    android:paddingVertical="18dp">
+                    android:paddingHorizontal="@dimen/spacing_16"
+                    android:paddingVertical="@dimen/spacing_18">
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -180,13 +180,13 @@
                         android:letterSpacing="0.15"
                         android:text="@string/home_categories_kicker"
                         android:textColor="@color/overlay_white_80"
-                        android:textSize="10sp"
+                        android:textSize="@dimen/text_size_caption"
                         android:textStyle="bold" />
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="14dp"
+                        android:layout_marginTop="@dimen/spacing_14"
                         android:orientation="horizontal">
 
                         <LinearLayout
@@ -198,12 +198,12 @@
                             android:orientation="vertical">
 
                             <com.google.android.material.card.MaterialCardView
-                                android:layout_width="60dp"
-                                android:layout_height="60dp"
+                                android:layout_width="@dimen/home_category_image_size"
+                                android:layout_height="@dimen/home_category_image_size"
                                 app:cardBackgroundColor="@color/surface"
-                                app:cardCornerRadius="30dp"
-                                app:cardElevation="0dp"
-                                app:strokeWidth="0dp">
+                                app:cardCornerRadius="@dimen/radius_circle"
+                                app:cardElevation="@dimen/elevation_none"
+                                app:strokeWidth="@dimen/stroke_none">
 
                                 <ImageView
                                     android:id="@+id/home_dogs_image"
@@ -217,10 +217,10 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginTop="8dp"
+                                android:layout_marginTop="@dimen/spacing_8"
                                 android:text="@string/home_dogs"
                                 android:textColor="@color/white"
-                                android:textSize="13sp"
+                                android:textSize="@dimen/text_size_body_sm"
                                 android:textStyle="bold" />
 
                             <TextView
@@ -229,15 +229,15 @@
                                 android:gravity="center"
                                 android:text="@string/home_dogs_sub"
                                 android:textColor="@color/overlay_white_80"
-                                android:textSize="10sp" />
+                                android:textSize="@dimen/text_size_caption" />
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginTop="4dp"
+                                android:layout_marginTop="@dimen/spacing_4"
                                 android:text="@string/home_see"
                                 android:textColor="@color/white"
-                                android:textSize="10sp"
+                                android:textSize="@dimen/text_size_caption"
                                 android:textStyle="bold" />
                         </LinearLayout>
 
@@ -250,12 +250,12 @@
                             android:orientation="vertical">
 
                             <com.google.android.material.card.MaterialCardView
-                                android:layout_width="60dp"
-                                android:layout_height="60dp"
+                                android:layout_width="@dimen/home_category_image_size"
+                                android:layout_height="@dimen/home_category_image_size"
                                 app:cardBackgroundColor="@color/surface"
-                                app:cardCornerRadius="30dp"
-                                app:cardElevation="0dp"
-                                app:strokeWidth="0dp">
+                                app:cardCornerRadius="@dimen/radius_circle"
+                                app:cardElevation="@dimen/elevation_none"
+                                app:strokeWidth="@dimen/stroke_none">
 
                                 <ImageView
                                     android:id="@+id/home_cats_image"
@@ -269,10 +269,10 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginTop="8dp"
+                                android:layout_marginTop="@dimen/spacing_8"
                                 android:text="@string/home_cats"
                                 android:textColor="@color/white"
-                                android:textSize="13sp"
+                                android:textSize="@dimen/text_size_body_sm"
                                 android:textStyle="bold" />
 
                             <TextView
@@ -281,15 +281,15 @@
                                 android:gravity="center"
                                 android:text="@string/home_cats_sub"
                                 android:textColor="@color/overlay_white_80"
-                                android:textSize="10sp" />
+                                android:textSize="@dimen/text_size_caption" />
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginTop="4dp"
+                                android:layout_marginTop="@dimen/spacing_4"
                                 android:text="@string/home_see"
                                 android:textColor="@color/white"
-                                android:textSize="10sp"
+                                android:textSize="@dimen/text_size_caption"
                                 android:textStyle="bold" />
                         </LinearLayout>
 
@@ -302,12 +302,12 @@
                             android:orientation="vertical">
 
                             <com.google.android.material.card.MaterialCardView
-                                android:layout_width="60dp"
-                                android:layout_height="60dp"
+                                android:layout_width="@dimen/home_category_image_size"
+                                android:layout_height="@dimen/home_category_image_size"
                                 app:cardBackgroundColor="@color/surface"
-                                app:cardCornerRadius="30dp"
-                                app:cardElevation="0dp"
-                                app:strokeWidth="0dp">
+                                app:cardCornerRadius="@dimen/radius_circle"
+                                app:cardElevation="@dimen/elevation_none"
+                                app:strokeWidth="@dimen/stroke_none">
 
                                 <ImageView
                                     android:id="@+id/home_adopted_image"
@@ -321,10 +321,10 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginTop="8dp"
+                                android:layout_marginTop="@dimen/spacing_8"
                                 android:text="@string/home_adopted"
                                 android:textColor="@color/white"
-                                android:textSize="13sp"
+                                android:textSize="@dimen/text_size_body_sm"
                                 android:textStyle="bold" />
 
                             <TextView
@@ -333,15 +333,15 @@
                                 android:gravity="center"
                                 android:text="@string/home_adopted_sub"
                                 android:textColor="@color/overlay_white_80"
-                                android:textSize="10sp" />
+                                android:textSize="@dimen/text_size_caption" />
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginTop="4dp"
+                                android:layout_marginTop="@dimen/spacing_4"
                                 android:text="@string/home_see"
                                 android:textColor="@color/white"
-                                android:textSize="10sp"
+                                android:textSize="@dimen/text_size_caption"
                                 android:textStyle="bold" />
                         </LinearLayout>
                     </LinearLayout>
@@ -351,7 +351,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="20dp">
+                    android:padding="@dimen/spacing_20">
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -359,33 +359,33 @@
                         android:letterSpacing="0.15"
                         android:text="@string/home_editorial_kicker"
                         android:textColor="@color/accent"
-                        android:textSize="10sp"
+                        android:textSize="@dimen/text_size_caption"
                         android:textStyle="bold" />
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
+                        android:layout_marginTop="@dimen/spacing_6"
                         android:fontFamily="sans-serif-black"
                         android:text="@string/home_editorial_title"
                         android:textColor="@color/text_primary"
-                        android:textSize="24sp" />
+                        android:textSize="@dimen/text_size_title" />
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:lineSpacingExtra="4dp"
+                        android:layout_marginTop="@dimen/spacing_8"
+                        android:lineSpacingExtra="@dimen/line_spacing_4"
                         android:text="@string/home_editorial_body"
                         android:textColor="@color/text_secondary"
-                        android:textSize="13sp" />
+                        android:textSize="@dimen/text_size_body_sm" />
 
                     <com.google.android.material.card.MaterialCardView
                         android:layout_width="match_parent"
-                        android:layout_height="200dp"
-                        android:layout_marginTop="16dp"
-                        app:cardCornerRadius="18dp"
-                        app:cardElevation="0dp">
+                        android:layout_height="@dimen/home_editorial_height"
+                        android:layout_marginTop="@dimen/spacing_16"
+                        app:cardCornerRadius="@dimen/radius_md"
+                        app:cardElevation="@dimen/elevation_none">
 
                         <ImageView
                             android:id="@+id/home_editorial_image"
@@ -400,15 +400,15 @@
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btn_home_explore"
                         android:layout_width="match_parent"
-                        android:layout_height="48dp"
-                        android:layout_marginTop="16dp"
+                        android:layout_height="@dimen/button_height"
+                        android:layout_marginTop="@dimen/spacing_16"
                         android:insetTop="0dp"
                         android:insetBottom="0dp"
                         android:text="@string/home_editorial_cta"
                         android:textColor="@color/white"
-                        android:textSize="12sp"
+                        android:textSize="@dimen/text_size_label"
                         app:backgroundTint="@color/accent"
-                        app:cornerRadius="24dp" />
+                        app:cornerRadius="@dimen/radius_button" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -416,8 +416,8 @@
                     android:layout_height="wrap_content"
                     android:background="@color/surface_variant"
                     android:orientation="horizontal"
-                    android:paddingHorizontal="10dp"
-                    android:paddingVertical="16dp">
+                    android:paddingHorizontal="@dimen/spacing_10"
+                    android:paddingVertical="@dimen/spacing_16">
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -427,19 +427,19 @@
                         android:orientation="vertical">
 
                         <ImageView
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
+                            android:layout_width="@dimen/icon_size_small"
+                            android:layout_height="@dimen/icon_size_small"
                             android:contentDescription="@string/home_benefit_1"
                             android:src="@drawable/ic_heart" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="6dp"
+                            android:layout_marginTop="@dimen/spacing_6"
                             android:gravity="center"
                             android:text="@string/home_benefit_1"
                             android:textColor="@color/text_primary"
-                            android:textSize="10sp"
+                            android:textSize="@dimen/text_size_caption"
                             android:textStyle="bold" />
 
                         <TextView
@@ -448,7 +448,7 @@
                             android:gravity="center"
                             android:text="@string/home_benefit_1_sub"
                             android:textColor="@color/text_secondary"
-                            android:textSize="9sp" />
+                            android:textSize="@dimen/text_size_overline" />
                     </LinearLayout>
 
                     <LinearLayout
@@ -459,19 +459,19 @@
                         android:orientation="vertical">
 
                         <ImageView
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
+                            android:layout_width="@dimen/icon_size_small"
+                            android:layout_height="@dimen/icon_size_small"
                             android:contentDescription="@string/home_benefit_2"
                             android:src="@drawable/ic_shield" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="6dp"
+                            android:layout_marginTop="@dimen/spacing_6"
                             android:gravity="center"
                             android:text="@string/home_benefit_2"
                             android:textColor="@color/text_primary"
-                            android:textSize="10sp"
+                            android:textSize="@dimen/text_size_caption"
                             android:textStyle="bold" />
 
                         <TextView
@@ -480,7 +480,7 @@
                             android:gravity="center"
                             android:text="@string/home_benefit_2_sub"
                             android:textColor="@color/text_secondary"
-                            android:textSize="9sp" />
+                            android:textSize="@dimen/text_size_overline" />
                     </LinearLayout>
 
                     <LinearLayout
@@ -491,19 +491,19 @@
                         android:orientation="vertical">
 
                         <ImageView
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
+                            android:layout_width="@dimen/icon_size_small"
+                            android:layout_height="@dimen/icon_size_small"
                             android:contentDescription="@string/home_benefit_3"
                             android:src="@drawable/ic_check" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="6dp"
+                            android:layout_marginTop="@dimen/spacing_6"
                             android:gravity="center"
                             android:text="@string/home_benefit_3"
                             android:textColor="@color/text_primary"
-                            android:textSize="10sp"
+                            android:textSize="@dimen/text_size_caption"
                             android:textStyle="bold" />
 
                         <TextView
@@ -512,7 +512,7 @@
                             android:gravity="center"
                             android:text="@string/home_benefit_3_sub"
                             android:textColor="@color/text_secondary"
-                            android:textSize="9sp" />
+                            android:textSize="@dimen/text_size_overline" />
                     </LinearLayout>
                 </LinearLayout>
 
@@ -520,7 +520,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="20dp">
+                    android:padding="@dimen/spacing_20">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -535,7 +535,7 @@
                             android:fontFamily="sans-serif-medium"
                             android:text="@string/home_grid_title"
                             android:textColor="@color/text_primary"
-                            android:textSize="16sp"
+                            android:textSize="@dimen/text_size_subtitle_sm"
                             android:textStyle="bold" />
                     </LinearLayout>
 
@@ -543,7 +543,7 @@
                         android:id="@+id/home_grid"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
+                        android:layout_marginTop="@dimen/spacing_12"
                         android:columnCount="3" />
 
                     <ProgressBar
@@ -552,7 +552,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_gravity="center"
-                        android:layout_marginTop="10dp"
+                        android:layout_marginTop="@dimen/spacing_10"
                         android:indeterminateTint="@color/accent"
                         android:visibility="gone" />
                 </LinearLayout>

@@ -36,6 +36,7 @@ import ar.edu.parcial_1_am_acn4av_difilippo_pinerua_vilca.models.Pet;
 import ar.edu.parcial_1_am_acn4av_difilippo_pinerua_vilca.service.PetService;
 import ar.edu.parcial_1_am_acn4av_difilippo_pinerua_vilca.util.PetErrorMessages;
 import ar.edu.parcial_1_am_acn4av_difilippo_pinerua_vilca.util.PetImageLoader;
+import ar.edu.parcial_1_am_acn4av_difilippo_pinerua_vilca.util.UiMetrics;
 
 public class PetListActivity extends AppCompatActivity {
 
@@ -231,11 +232,11 @@ public class PetListActivity extends AppCompatActivity {
                     LinearLayout.LayoutParams.MATCH_PARENT,
                     LinearLayout.LayoutParams.WRAP_CONTENT
             );
-            cardParams.setMargins(0, 0, 0, dpToPx(14));
+            cardParams.setMargins(0, 0, 0, UiMetrics.px(this, R.dimen.spacing_14));
             card.setLayoutParams(cardParams);
-            card.setRadius(dpToPx(18));
-            card.setCardElevation(dpToPx(1));
-            card.setStrokeWidth(dpToPx(1));
+            card.setRadius(UiMetrics.px(this, R.dimen.radius_md));
+            card.setCardElevation(UiMetrics.px(this, R.dimen.elevation_card));
+            card.setStrokeWidth(UiMetrics.px(this, R.dimen.stroke_thin));
             card.setStrokeColor(ContextCompat.getColor(this, R.color.outline));
             card.setCardBackgroundColor(ContextCompat.getColor(this, R.color.surface));
             card.setRippleColor(android.content.res.ColorStateList.valueOf(colorInactiveBg));
@@ -245,19 +246,21 @@ public class PetListActivity extends AppCompatActivity {
             LinearLayout content = new LinearLayout(this);
             content.setOrientation(LinearLayout.HORIZONTAL);
             content.setGravity(Gravity.CENTER_VERTICAL);
-            content.setPadding(dpToPx(14), dpToPx(14), dpToPx(14), dpToPx(14));
+            int cardPadding = UiMetrics.px(this, R.dimen.spacing_14);
+            content.setPadding(cardPadding, cardPadding, cardPadding, cardPadding);
 
+            int thumbnailSize = UiMetrics.px(this, R.dimen.list_thumbnail_size);
             ImageView image = new ImageView(this);
-            LinearLayout.LayoutParams imgParams = new LinearLayout.LayoutParams(dpToPx(76), dpToPx(76));
+            LinearLayout.LayoutParams imgParams = new LinearLayout.LayoutParams(thumbnailSize, thumbnailSize);
             image.setLayoutParams(imgParams);
             image.setScaleType(ImageView.ScaleType.CENTER_CROP);
 
             if (pet.hasStoredImage()) {
                 PetImageLoader.getInstance().load(
-                        pet.getId(), pet.getImageVersion(), dpToPx(76), image);
+                        pet.getId(), pet.getImageVersion(), thumbnailSize, image);
             } else if (pet.getImageUrl() != null && !pet.getImageUrl().isEmpty()) {
                 image.setImageResource(R.drawable.pet_placeholder);
-                new ImageDownloadTask(image, dpToPx(76)).execute(pet.getImageUrl());
+                new ImageDownloadTask(image, thumbnailSize).execute(pet.getImageUrl());
             } else if (pet.getImageUri() != null) {
                 image.setImageURI(Uri.parse(pet.getImageUri()));
             } else if (pet.getImageResId() != 0) {
@@ -267,7 +270,7 @@ public class PetListActivity extends AppCompatActivity {
             }
 
             GradientDrawable imgBg = new GradientDrawable();
-            imgBg.setCornerRadius(dpToPx(38));
+            imgBg.setCornerRadius(UiMetrics.px(this, R.dimen.radius_thumbnail));
             image.setClipToOutline(true);
             image.setBackground(imgBg);
             content.addView(image);
@@ -277,44 +280,49 @@ public class PetListActivity extends AppCompatActivity {
             LinearLayout.LayoutParams textContainerParams = new LinearLayout.LayoutParams(
                     0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
             );
-            textContainerParams.setMargins(dpToPx(16), 0, 0, 0);
+            textContainerParams.setMargins(UiMetrics.px(this, R.dimen.spacing_16), 0, 0, 0);
             textContainer.setLayoutParams(textContainerParams);
             textContainer.setGravity(Gravity.CENTER_VERTICAL);
 
             TextView nameText = new TextView(this);
             nameText.setText(pet.getName());
-            nameText.setTextSize(17f);
+            UiMetrics.setTextSize(nameText, R.dimen.text_size_card_title);
             nameText.setTypeface(null, Typeface.BOLD);
             nameText.setTextColor(ContextCompat.getColor(this, R.color.text_primary));
             textContainer.addView(nameText);
 
             TextView breedText = new TextView(this);
             breedText.setText(pet.getBreed());
-            breedText.setTextSize(13f);
+            UiMetrics.setTextSize(breedText, R.dimen.text_size_body_sm);
             breedText.setTextColor(ContextCompat.getColor(this, R.color.text_hint));
             LinearLayout.LayoutParams breedParams = new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-            breedParams.topMargin = dpToPx(2);
+            breedParams.topMargin = UiMetrics.px(this, R.dimen.spacing_2);
             breedText.setLayoutParams(breedParams);
             textContainer.addView(breedText);
 
             TextView statusText = new TextView(this);
             statusText.setText(pet.isAdopted() ? getString(R.string.status_adopted) : getString(R.string.status_available));
-            statusText.setTextSize(11f);
+            UiMetrics.setTextSize(statusText, R.dimen.text_size_caption_lg);
             statusText.setTypeface(null, Typeface.BOLD);
             statusText.setTextColor(ContextCompat.getColor(this,
                     pet.isAdopted() ? R.color.text_disabled : R.color.success));
-            statusText.setPadding(dpToPx(10), dpToPx(4), dpToPx(10), dpToPx(4));
+            statusText.setPadding(
+                    UiMetrics.px(this, R.dimen.spacing_10),
+                    UiMetrics.px(this, R.dimen.spacing_4),
+                    UiMetrics.px(this, R.dimen.spacing_10),
+                    UiMetrics.px(this, R.dimen.spacing_4)
+            );
 
             GradientDrawable statusBg = new GradientDrawable();
-            statusBg.setCornerRadius(dpToPx(20));
+            statusBg.setCornerRadius(UiMetrics.px(this, R.dimen.radius_pill_sm));
             statusBg.setColor(ContextCompat.getColor(this,
                     pet.isAdopted() ? R.color.surface_disabled : R.color.success_container));
             statusText.setBackground(statusBg);
 
             LinearLayout.LayoutParams statusParams = new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-            statusParams.topMargin = dpToPx(6);
+            statusParams.topMargin = UiMetrics.px(this, R.dimen.spacing_6);
             statusText.setLayoutParams(statusParams);
             textContainer.addView(statusText);
 
@@ -338,10 +346,6 @@ public class PetListActivity extends AppCompatActivity {
         }
     }
 
-    private int dpToPx(int dp) {
-        float density = getResources().getDisplayMetrics().density;
-        return Math.round((float) dp * density);
-    }
 
     private void cerrarSesion() {
         mAuth.signOut();
