@@ -44,6 +44,10 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
+            android:name=".activities.FavoritesActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
             android:name=".activities.AddPetActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />

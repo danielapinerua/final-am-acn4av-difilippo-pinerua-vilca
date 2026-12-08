@@ -21,9 +21,12 @@ import androidx.core.widget.NestedScrollView;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
+import java.util.Set;
+
 import ar.edu.parcial_1_am_acn4av_difilippo_pinerua_vilca.tasks.ImageDownloadTask;
 import ar.edu.parcial_1_am_acn4av_difilippo_pinerua_vilca.R;
 import ar.edu.parcial_1_am_acn4av_difilippo_pinerua_vilca.models.Pet;
+import ar.edu.parcial_1_am_acn4av_difilippo_pinerua_vilca.service.FavoriteService;
 import ar.edu.parcial_1_am_acn4av_difilippo_pinerua_vilca.service.PetService;
 import ar.edu.parcial_1_am_acn4av_difilippo_pinerua_vilca.util.PetErrorMessages;
 import ar.edu.parcial_1_am_acn4av_difilippo_pinerua_vilca.util.PetImageLoader;
@@ -32,6 +35,7 @@ import ar.edu.parcial_1_am_acn4av_difilippo_pinerua_vilca.util.UiMetrics;
 public class PetDetailActivity extends AppCompatActivity {
 
     private final PetService petService = PetService.getInstance();
+    private final FavoriteService favoriteService = FavoriteService.getInstance();
 
     private String petId;
     private Pet pet;
@@ -44,6 +48,7 @@ public class PetDetailActivity extends AppCompatActivity {
     private TextView petStatus;
     private Button btnAdopt;
     private Button btnEdit;
+    private ImageButton btnFavorite;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -66,10 +71,26 @@ public class PetDetailActivity extends AppCompatActivity {
         petStatus = findViewById(R.id.pet_status);
         btnAdopt = findViewById(R.id.btn_adopt);
         btnEdit = findViewById(R.id.btn_edit_pet);
+        btnFavorite = findViewById(R.id.btn_favorite);
         ImageButton btnBack = findViewById(R.id.btn_back);
         NestedScrollView contentScroll = findViewById(R.id.content_scroll);
 
         btnAdopt.setEnabled(false);
+        btnFavorite.setColorFilter(ContextCompat.getColor(this, R.color.accent));
+
+        favoriteService.load(new FavoriteService.Callback<Set<String>>() {
+            @Override
+            public void onSuccess(Set<String> ids) {
+                if (pet != null) {
+                    updateFavoriteButton(favoriteService.isFavorite(pet.getId()));
+                }
+            }
+
+            @Override
+            public void onError(Exception e) {
+                // The detail still works; the heart stays empty if this fails.
+            }
+        });
 
         GradientDrawable circleBg = new GradientDrawable();
         circleBg.setShape(GradientDrawable.OVAL);
@@ -158,6 +179,22 @@ public class PetDetailActivity extends AppCompatActivity {
         }
         petStatus.setBackground(statusBg);
 
+        boolean isFavorite = favoriteService.isFavorite(pet.getId());
+        updateFavoriteButton(isFavorite);
+        btnFavorite.setOnClickListener(v -> favoriteService.toggle(pet.getId(),
+                new FavoriteService.Callback<Boolean>() {
+                    @Override
+                    public void onSuccess(Boolean nowFavorite) {
+                        updateFavoriteButton(nowFavorite);
+                    }
+
+                    @Override
+                    public void onError(Exception e) {
+                        Toast.makeText(PetDetailActivity.this,
+                                PetErrorMessages.messageRes(e), Toast.LENGTH_SHORT).show();
+                    }
+                }));
+
         btnAdopt.setOnClickListener(v -> adoptPet());
 
         FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
@@ -172,6 +209,15 @@ public class PetDetailActivity extends AppCompatActivity {
         } else {
             btnEdit.setVisibility(View.GONE);
         }
+    }
+
+    private void updateFavoriteButton(boolean isFavorite) {
+        btnFavorite.setImageResource(isFavorite
+                ? R.drawable.ic_favorite
+                : R.drawable.ic_favorite_border);
+        btnFavorite.setContentDescription(getString(isFavorite
+                ? R.string.remove_favorite
+                : R.string.add_favorite));
     }
 
     private void adoptPet() {

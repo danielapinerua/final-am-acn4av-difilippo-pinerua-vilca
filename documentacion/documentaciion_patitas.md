@@ -48,6 +48,7 @@ La aplicación se articula en torno a dos roles de usuario: **Adoptante** y **Re
 4. **Detalle y Adopción (`PetDetailActivity`, `ConfirmationActivity`):** Ficha técnica con foto ampliada, descripción, edad, raza y estado. El botón "Adoptar" dispara una transacción atómica que cambia el estado a adoptado y asocia el usuario.
 5. **Historial de Adopciones (`AdoptionsActivity`):** Pantalla donde el usuario autenticado puede consultar exclusivamente las mascotas que él mismo adoptó, mostrando etiquetas de estado destacadas.
 6. **Gestión de Mascotas (`AddPetActivity`, `EditPetActivity`):** Formulario para subir o editar mascotas. Aplica validaciones de negocio: solo el usuario que creó una publicación puede editarla (`ERROR_NOT_OWNER`), y una vez adoptada queda bloqueada para modificaciones (`ERROR_PET_ADOPTED`).
+7. **Favoritos (`FavoritesActivity`):** Permite guardar mascotas de interés para consultarlas después. El corazón del listado y del detalle agrega o quita el ID de la mascota en `favorites/{uid}.petIds`; la pantalla de favoritos reutiliza el listado y permite quitar un favorito con un tacho, sin confirmación.
 
 ---
 
@@ -88,7 +89,7 @@ Centraliza todas las lecturas y escrituras hacia **Cloud Firestore**. Se comunic
 
 ## 4. Base de Datos NoSQL y Decisiones de Persistencia
 
-Para la persistencia elegimos **Cloud Firestore**, organizando los datos en dos colecciones distintas para optimizar el rendimiento y la cuota:
+Para la persistencia elegimos **Cloud Firestore**, organizando los datos en colecciones distintas para optimizar el rendimiento y la cuota:
 
 ```
 Cloud Firestore
@@ -97,8 +98,11 @@ Cloud Firestore
 │                      adopted, adoptedBy, adoptedAt, createdAt,
 │                      createdBy, imageVersion }
 │
-└── pet_images (Colección complementaria)
-     └── {petId} ──► { imageData: "Base64...", updatedBy }
+├── pet_images (Imagen de cada mascota)
+│    └── {petId} ──► { data: "Base64...", mimeType, owner, updatedAt }
+│
+└── favorites (Favoritos por usuario)
+     └── {uid} ──► { petIds: ["petId1", "petId2", ...] }
 ```
 
 ### ¿Por qué dividimos las colecciones?

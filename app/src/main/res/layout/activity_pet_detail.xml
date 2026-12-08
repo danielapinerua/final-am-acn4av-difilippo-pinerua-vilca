@@ -63,13 +63,31 @@
             android:paddingTop="@dimen/spacing_28"
             android:paddingBottom="@dimen/spacing_24">
 
-            <TextView
-                android:id="@+id/pet_name"
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textSize="@dimen/text_size_title_lg"
-                android:fontFamily="sans-serif-medium"
-                android:textColor="@color/text_primary" />
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:id="@+id/pet_name"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:textSize="@dimen/text_size_title_lg"
+                    android:fontFamily="sans-serif-medium"
+                    android:textColor="@color/text_primary" />
+
+                <ImageButton
+                    android:id="@+id/btn_favorite"
+                    android:layout_width="@dimen/action_button_size"
+                    android:layout_height="@dimen/action_button_size"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:padding="@dimen/spacing_8"
+                    android:src="@drawable/ic_favorite_border"
+                    app:tint="@color/accent"
+                    android:contentDescription="@string/add_favorite" />
+            </LinearLayout>
 
             <LinearLayout
                 android:layout_width="wrap_content"

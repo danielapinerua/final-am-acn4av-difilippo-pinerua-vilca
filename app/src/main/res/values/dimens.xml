@@ -50,6 +50,7 @@
     <dimen name="icon_size_default">24dp</dimen>
     <dimen name="icon_size_large">48dp</dimen>
     <dimen name="back_button_size">40dp</dimen>
+    <dimen name="action_button_size">40dp</dimen>
     <dimen name="button_height_sm">42dp</dimen>
     <dimen name="button_height">48dp</dimen>
     <dimen name="button_height_lg">56dp</dimen>

@@ -7,6 +7,7 @@ import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
+import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
@@ -27,11 +28,13 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
 import java.util.List;
+import java.util.Set;
 
 import ar.edu.parcial_1_am_acn4av_difilippo_pinerua_vilca.tasks.ImageDownloadTask;
 import ar.edu.parcial_1_am_acn4av_difilippo_pinerua_vilca.R;
 import ar.edu.parcial_1_am_acn4av_difilippo_pinerua_vilca.constants.PetType;
 import ar.edu.parcial_1_am_acn4av_difilippo_pinerua_vilca.models.Pet;
+import ar.edu.parcial_1_am_acn4av_difilippo_pinerua_vilca.service.FavoriteService;
 import ar.edu.parcial_1_am_acn4av_difilippo_pinerua_vilca.service.PetService;
 import ar.edu.parcial_1_am_acn4av_difilippo_pinerua_vilca.util.PetErrorMessages;
 import ar.edu.parcial_1_am_acn4av_difilippo_pinerua_vilca.util.PetImageLoader;
@@ -43,6 +46,7 @@ public class PetListActivity extends AppCompatActivity {
 
     private FirebaseAuth mAuth;
     private PetService petService;
+    private FavoriteService favoriteService;
 
     private LinearLayout layoutPetContainer;
     private ProgressBar progressBar;
@@ -75,6 +79,7 @@ public class PetListActivity extends AppCompatActivity {
         btnLogout.setOnClickListener(v -> cerrarSesion());
 
         petService = PetService.getInstance();
+        favoriteService = FavoriteService.getInstance();
 
         layoutPetContainer = findViewById(R.id.layout_pet_container);
         progressBar = findViewById(R.id.progress_bar);
@@ -90,6 +95,7 @@ public class PetListActivity extends AppCompatActivity {
         setupFilters();
         selectFilter(btnAll);
         setupBottomNav();
+        loadFavorites();
 
         retryButton.setOnClickListener(v -> loadPets(true));
 
@@ -110,9 +116,26 @@ public class PetListActivity extends AppCompatActivity {
         loadPets(!petService.isLoaded());
     }
 
+    private void loadFavorites() {
+        favoriteService.load(new FavoriteService.Callback<Set<String>>() {
+            @Override
+            public void onSuccess(Set<String> ids) {
+                if (petService.isLoaded()) {
+                    renderCurrentFilter();
+                }
+            }
+
+            @Override
+            public void onError(Exception e) {
+                // The catalog still works; hearts stay empty if this fails.
+            }
+        });
+    }
+
     private void setupBottomNav() {
         MaterialButton navPets = findViewById(R.id.nav_btn_pets);
         MaterialButton navAdoptions = findViewById(R.id.nav_btn_adoptions);
+        MaterialButton navFavorites = findViewById(R.id.nav_btn_favorites);
 
         navPets.setBackgroundTintList(android.content.res.ColorStateList.valueOf(colorAccent));
         navPets.setTextColor(ContextCompat.getColor(this, R.color.white));
@@ -120,8 +143,17 @@ public class PetListActivity extends AppCompatActivity {
         navAdoptions.setBackgroundTintList(android.content.res.ColorStateList.valueOf(Color.TRANSPARENT));
         navAdoptions.setTextColor(ContextCompat.getColor(this, R.color.nav_inactive));
 
+        navFavorites.setBackgroundTintList(android.content.res.ColorStateList.valueOf(Color.TRANSPARENT));
+        navFavorites.setTextColor(ContextCompat.getColor(this, R.color.nav_inactive));
+
         navAdoptions.setOnClickListener(v -> {
             Intent intent = new Intent(PetListActivity.this, AdoptionsActivity.class);
+            intent.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);
+            startActivity(intent);
+        });
+
+        navFavorites.setOnClickListener(v -> {
+            Intent intent = new Intent(PetListActivity.this, FavoritesActivity.class);
             intent.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);
             startActivity(intent);
         });
@@ -216,6 +248,7 @@ public class PetListActivity extends AppCompatActivity {
         emptyView.setVisibility(View.VISIBLE);
     }
 
+    // Si cambia esta tarjeta, replicar en FavoritesActivity.renderFavorites.
     private void renderPets(List<Pet> pets) {
         layoutPetContainer.removeAllViews();
         int rendered = 0;
@@ -322,6 +355,45 @@ public class PetListActivity extends AppCompatActivity {
             textContainer.addView(statusText);
 
             content.addView(textContainer);
+
+            ImageButton favoriteButton = new ImageButton(this);
+            LinearLayout.LayoutParams favoriteParams = new LinearLayout.LayoutParams(
+                    UiMetrics.px(this, R.dimen.action_button_size),
+                    UiMetrics.px(this, R.dimen.action_button_size));
+            favoriteButton.setLayoutParams(favoriteParams);
+            favoriteButton.setBackgroundColor(Color.TRANSPARENT);
+            int favoritePadding = UiMetrics.px(this, R.dimen.spacing_8);
+            favoriteButton.setPadding(favoritePadding, favoritePadding, favoritePadding, favoritePadding);
+            favoriteButton.setColorFilter(ContextCompat.getColor(this, R.color.accent));
+
+            boolean isFavorite = favoriteService.isFavorite(pet.getId());
+            favoriteButton.setImageResource(isFavorite
+                    ? R.drawable.ic_favorite
+                    : R.drawable.ic_favorite_border);
+            favoriteButton.setContentDescription(getString(isFavorite
+                    ? R.string.remove_favorite
+                    : R.string.add_favorite));
+            favoriteButton.setOnClickListener(v -> favoriteService.toggle(pet.getId(),
+                    new FavoriteService.Callback<Boolean>() {
+                        @Override
+                        public void onSuccess(Boolean nowFavorite) {
+                            favoriteButton.setImageResource(nowFavorite
+                                    ? R.drawable.ic_favorite
+                                    : R.drawable.ic_favorite_border);
+                            favoriteButton.setContentDescription(getString(nowFavorite
+                                    ? R.string.remove_favorite
+                                    : R.string.add_favorite));
+                        }
+
+                        @Override
+                        public void onError(Exception e) {
+                            System.out.println(e.getMessage());
+                            Toast.makeText(PetListActivity.this,
+                                    PetErrorMessages.messageRes(e), Toast.LENGTH_SHORT).show();
+                        }
+                    }));
+
+            content.addView(favoriteButton);
             card.addView(content);
 
             card.setOnClickListener(v -> {
@@ -346,6 +418,7 @@ public class PetListActivity extends AppCompatActivity {
         mAuth.signOut();
         petService.clear();
         PetImageLoader.getInstance().clear();
+        favoriteService.clear();
 
         Intent intent = new Intent(PetListActivity.this, HomeActivity.class);
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);

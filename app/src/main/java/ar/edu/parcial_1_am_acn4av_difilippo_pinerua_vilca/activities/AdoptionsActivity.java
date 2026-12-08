@@ -28,6 +28,7 @@ import java.util.List;
 import ar.edu.parcial_1_am_acn4av_difilippo_pinerua_vilca.tasks.ImageDownloadTask;
 import ar.edu.parcial_1_am_acn4av_difilippo_pinerua_vilca.R;
 import ar.edu.parcial_1_am_acn4av_difilippo_pinerua_vilca.models.Pet;
+import ar.edu.parcial_1_am_acn4av_difilippo_pinerua_vilca.service.FavoriteService;
 import ar.edu.parcial_1_am_acn4av_difilippo_pinerua_vilca.service.PetService;
 import ar.edu.parcial_1_am_acn4av_difilippo_pinerua_vilca.util.PetErrorMessages;
 import ar.edu.parcial_1_am_acn4av_difilippo_pinerua_vilca.util.PetImageLoader;
@@ -81,6 +82,7 @@ public class AdoptionsActivity extends AppCompatActivity {
     private void setupBottomNav() {
         MaterialButton navPets = findViewById(R.id.nav_btn_pets);
         MaterialButton navAdoptions = findViewById(R.id.nav_btn_adoptions);
+        MaterialButton navFavorites = findViewById(R.id.nav_btn_favorites);
 
         navAdoptions.setBackgroundTintList(android.content.res.ColorStateList.valueOf(colorAccent));
         navAdoptions.setTextColor(ContextCompat.getColor(this, R.color.white));
@@ -88,8 +90,17 @@ public class AdoptionsActivity extends AppCompatActivity {
         navPets.setBackgroundTintList(android.content.res.ColorStateList.valueOf(Color.TRANSPARENT));
         navPets.setTextColor(ContextCompat.getColor(this, R.color.nav_inactive));
 
+        navFavorites.setBackgroundTintList(android.content.res.ColorStateList.valueOf(Color.TRANSPARENT));
+        navFavorites.setTextColor(ContextCompat.getColor(this, R.color.nav_inactive));
+
         navPets.setOnClickListener(v -> {
             Intent intent = new Intent(AdoptionsActivity.this, PetListActivity.class);
+            intent.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);
+            startActivity(intent);
+        });
+
+        navFavorites.setOnClickListener(v -> {
+            Intent intent = new Intent(AdoptionsActivity.this, FavoritesActivity.class);
             intent.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);
             startActivity(intent);
         });
@@ -242,6 +253,7 @@ public class AdoptionsActivity extends AppCompatActivity {
         mAuth.signOut();
         PetService.getInstance().clear();
         PetImageLoader.getInstance().clear();
+        FavoriteService.getInstance().clear();
 
         Intent intent = new Intent(AdoptionsActivity.this, HomeActivity.class);
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);

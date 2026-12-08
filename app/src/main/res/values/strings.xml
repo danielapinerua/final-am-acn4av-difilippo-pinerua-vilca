@@ -17,6 +17,15 @@
     <string name="confirmation_image_description">Imagen de confirmación</string>
     <string name="nav_pets">Mascotas</string>
     <string name="nav_adoptions">Adopciones</string>
+    <string name="nav_favorites">Favoritos</string>
+    <string name="title_favorites">Favoritos</string>
+    <string name="empty_favorites">No tenés favoritos todavía.</string>
+    <string name="empty_favorites_filter">No hay favoritos de este tipo.</string>
+    <string name="loading_favorites">Cargando favoritos…</string>
+    <string name="add_favorite">Agregar a favoritos</string>
+    <string name="remove_favorite">Quitar de favoritos</string>
+    <string name="favorite_removed">Quitado de favoritos</string>
+    <string name="error_favorites">No pudimos cargar tus favoritos.</string>
     <string name="title_adoptions">Mis Adopciones</string>
     <string name="add_pet">Agregar Mascota</string>
     <string name="loading_pets">Cargando mascotas…</string>
