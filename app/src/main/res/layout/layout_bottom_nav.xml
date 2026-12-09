@@ -16,9 +16,13 @@
         android:layout_height="@dimen/button_height_sm"
         android:layout_weight="1"
         android:layout_marginEnd="@dimen/spacing_8"
-        android:textSize="@dimen/text_size_body_sm"
+        android:textSize="12sp"
+        android:maxLines="1"
+        android:paddingHorizontal="2dp"
         android:insetTop="0dp"
         android:insetBottom="0dp"
+        android:insetLeft="0dp"
+        android:insetRight="0dp"
         app:cornerRadius="@dimen/radius_button_sm"
         android:text="@string/nav_pets" />
 
@@ -28,9 +32,13 @@
         android:layout_height="@dimen/button_height_sm"
         android:layout_weight="1"
         android:layout_marginEnd="@dimen/spacing_8"
-        android:textSize="@dimen/text_size_body_sm"
+        android:textSize="12sp"
+        android:maxLines="1"
+        android:paddingHorizontal="2dp"
         android:insetTop="0dp"
         android:insetBottom="0dp"
+        android:insetLeft="0dp"
+        android:insetRight="0dp"
         app:cornerRadius="@dimen/radius_button_sm"
         android:text="@string/nav_adoptions" />
 
@@ -39,9 +47,14 @@
         android:layout_width="0dp"
         android:layout_height="@dimen/button_height_sm"
         android:layout_weight="1"
-        android:textSize="@dimen/text_size_body_sm"
+        android:textSize="12sp"
+        android:maxLines="1"
+        android:paddingHorizontal="2dp"
         android:insetTop="0dp"
         android:insetBottom="0dp"
+        android:insetLeft="0dp"
+        android:insetRight="0dp"
         app:cornerRadius="@dimen/radius_button_sm"
         android:text="@string/nav_favorites" />
+
 </LinearLayout>
